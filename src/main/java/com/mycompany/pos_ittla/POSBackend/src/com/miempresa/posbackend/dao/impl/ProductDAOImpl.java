@@ -7,9 +7,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductDAOImpl implements ProductDAO {
-    // Implementación de ProductDAO
+    //@Override
+// Implementación de ProductDAO
     public List<Product> findAll() {
         List<Product> lista = new ArrayList<>();
-        //try (Connection con = DBConnectionManager.)
+        try (Connection con = DBConnectionManager.getConnection();
+             Statement stmt = con.createStatement();
+             ResultSet rs = stmt.executeQuery("SELECT * FROM Products")) {
+            
+            while (rs.next()) {
+                Product p = new Product();
+                p.setId(rs.getInt("id"));
+                p.setNombre(rs.getString("nombre"));
+                p.setPrecio(rs.getDouble("precio"));
+                p.setStock(rs.getInt("stock"));
+                lista.add(p);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return lista;
+        
     }
 }

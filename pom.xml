@@ -10,4 +10,12 @@
         <maven.compiler.release>24</maven.compiler.release>
         <exec.mainClass>com.mycompany.pos_ittla.POS_ITTLA</exec.mainClass>
     </properties>
+    <dependencies>
+    <!-- Dependencia de SQL Server JDBC Driver -->
+    <dependency>
+        <groupId>com.microsoft.sqlserver</groupId>
+        <artifactId>mssql-jdbc</artifactId>
+        <version>12.6.0.jre17</version> <!-- Usa la versión compatible con tu JDK -->
+    </dependency>
+</dependencies>
 </project>
