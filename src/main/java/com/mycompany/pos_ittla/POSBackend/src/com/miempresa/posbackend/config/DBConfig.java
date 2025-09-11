@@ -1,7 +1,6 @@
 package com.mycompany.pos_ittla.POSBackend.src.com.miempresa.posbackend.config;
 
-//import java.sql.Connection;
-//import java.sql.DriverManager;
+
 
 public class DBConfig {
     public static final String HOST = "localhost";
